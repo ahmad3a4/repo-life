@@ -74,11 +74,21 @@ export async function readHistory(repo: string): Promise<History> {
     oid = c.parent;
   }
   chain.reverse();
-  // Clocks lie. Clamp to HEAD's time, then force the chain to move forwards.
+  repairDates(chain);
+  return { chain, allTimes: Float64Array.from(times).sort() };
+}
+
+/** Clocks lie, and so do people. Makes the chain move forwards, within a believable span. */
+export function repairDates(chain: Commit[]): void {
   const last = chain[chain.length - 1].time;
   let prev = -Infinity;
   for (const c of chain) prev = c.time = Math.max(prev, Math.min(c.time, last));
-  return { chain, allTimes: Float64Array.from(times).sort() };
+  // A few opening commits more than ten years before the rest are backdated, or might as well
+  // be: golang/go opens with one from 1972. Start the film where the work starts.
+  const opening = Math.min(chain.length - 1, Math.max(5, Math.floor(chain.length / 100)));
+  let start = 0;
+  for (let i = 0; i < opening; i++) if (chain[i + 1].time - chain[i].time > 10 * 365.25 * 86400) start = i + 1;
+  for (let i = 0; i < start; i++) chain[i].time = chain[start].time;
 }
 
 export async function readSnapshots(repo: string, oids: string[], keep: (path: string) => boolean): Promise<Snapshot[]> {

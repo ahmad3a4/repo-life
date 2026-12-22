@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildCells } from '../src/cells.ts';
-import type { Snapshot } from '../src/git.ts';
+import { repairDates, type Snapshot } from '../src/git.ts';
 import { isSource, languageOf } from '../src/languages.ts';
 import { layoutFilm, type Rect } from '../src/layout.ts';
 import { heatOf, tile } from '../src/render.ts';
@@ -94,15 +94,32 @@ test('timeline covers the whole history and never runs backwards', () => {
   assert.equal(position(chain[499].time), 1);
 });
 
+test('unbelievable commit dates are repaired', () => {
+  const year = 365.25 * 86400;
+  const dates = (...years: number[]) => {
+    const chain = years.map((y, i) => ({ oid: String(i), time: (y - 1970) * year }));
+    repairDates(chain);
+    return chain.map((c) => Math.round(c.time / year + 1970));
+  };
+  assert.deepEqual(dates(1972, 1974, 1988, 2008, 2009, 2010), [2008, 2008, 2008, 2008, 2009, 2010]);
+  assert.deepEqual(dates(2010, 2099, 2012, 2013), [2010, 2013, 2013, 2013]); // a clock set to the future
+  assert.deepEqual(dates(2010, 2018, 2019), [2010, 2018, 2019]); // a long pause is still real
+  assert.deepEqual(dates(2015), [2015]);
+});
+
 test('releases skip patches, pre-releases and backports', () => {
   const tags = ['v0.9.0', 'v1.0.0-rc.1', 'v1.0.0', 'v1.0.1', '2.0', 'v1.1.0', 'pkg@2.1.0', 'nightly'].map((name, i) => ({ name, time: i + 1 }));
-  assert.deepEqual(pickReleases(tags, 0, 100).map((r) => r.label), ['v0.9', 'v1', 'v2', 'v2.1']);
-  assert.deepEqual(pickReleases(tags, 0, 100).map((r) => r.major), [false, true, true, false]);
+  assert.deepEqual(pickReleases(tags, 0, 100).map((r) => r.label), ['v0.9', 'v1', 'v2']);
+  assert.deepEqual(pickReleases(tags, 0, 100).map((r) => r.major), [false, true, true]);
+  const renumbered = ['release.r59', 'release.r60.0', 'go1.1', 'go1.2', 'go1.21.0'].map((name, i) => ({ name, time: i + 1 }));
+  assert.deepEqual(pickReleases(renumbered, 0, 100).map((r) => r.label), ['v1.1', 'v1.2', 'v1.21']);
+  const dated = ['1.0.0', 'translation/20172701.01', '1.1.0', '2024.1.0'].map((name, i) => ({ name, time: i + 1 }));
+  assert.deepEqual(pickReleases(dated, 0, 100).map((r) => r.label), ['v1', 'v1.1', 'v2024.1']);
 });
 
 test('source filter drops vendored, generated and binary files', () => {
-  for (const p of ['src/a.ts', 'README.md', 'Makefile', 'vendored/a.go', 'lib/distance.js']) assert.ok(isSource(p), p);
-  for (const p of ['vendor/a.go', 'x/node_modules/a.js', 'package-lock.json', 'logo.PNG', 'a.min.js', 'media/logo.ai']) assert.ok(!isSource(p), p);
+  for (const p of ['src/a.ts', 'README.md', 'Makefile', 'vendored/a.go', 'lib/distance.js', 'src/deps/a.ts']) assert.ok(isSource(p), p);
+  for (const p of ['vendor/a.go', 'deps/v8/a.cc', 'x/node_modules/a.js', 'package-lock.json', 'logo.PNG', 'a.min.js', 'media/logo.ai']) assert.ok(!isSource(p), p);
   assert.equal(languageOf('a/b.TS'), 'TypeScript');
   assert.equal(languageOf('.gitignore'), 'Other');
 });

@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# The films are for people browsing GitHub. Leave them out of the archive every action run downloads.
+/docs export-ignore

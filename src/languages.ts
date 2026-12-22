@@ -11,6 +11,7 @@ const TABLE: Record<string, [string, string]> = {
   sh: ['Shell', '#8ce04f'], bash: ['Shell', '#8ce04f'], ps1: ['PowerShell', '#5c8fd6'],
   html: ['HTML', '#f0643c'], css: ['CSS', '#a070d8'], scss: ['CSS', '#a070d8'], less: ['CSS', '#a070d8'],
   vue: ['Vue', '#4fc78e'], svelte: ['Svelte', '#ff5a30'], sql: ['SQL', '#e39a2d'], proto: ['Protobuf', '#7fd0c0'],
+  po: ['Translations', '#5fa899'], pot: ['Translations', '#5fa899'], arb: ['Translations', '#5fa899'], xlf: ['Translations', '#5fa899'],
   md: ['Docs', '#8b98a9'], mdx: ['Docs', '#8b98a9'], rst: ['Docs', '#8b98a9'], txt: ['Docs', '#8b98a9'],
   json: ['Data', '#9a8f7a'], yaml: ['Data', '#9a8f7a'], yml: ['Data', '#9a8f7a'], toml: ['Data', '#9a8f7a'], xml: ['Data', '#9a8f7a'],
 };
@@ -25,7 +26,7 @@ export function languageOf(path: string): string {
 
 export const colorOf = (language: string): string => COLORS.get(language) ?? '#76818f';
 
-const SKIP_DIR = /(^|\/)(node_modules|vendor|third_party|bower_components|dist|_workspace|\.yarn)\//;
+const SKIP_DIR = /^deps\/|(^|\/)(node_modules|vendor|third_party|bower_components|dist|_workspace|\.yarn)\//;
 const SKIP_FILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|Cargo\.lock|composer\.lock|Gemfile\.lock|poetry\.lock|uv\.lock|go\.sum)$/;
 const SKIP_EXT = /\.(png|jpe?g|gif|svg|ico|webp|avif|bmp|psd|ai|eps|sketch|fig|pdf|mp[34]|mov|webm|wav|ogg|woff2?|ttf|otf|eot|zip|gz|tgz|bz2|xz|jar|wasm|exe|dll|so|dylib|bin|dat|map|snap|min\.js|min\.css)$/i;
 

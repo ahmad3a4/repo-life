@@ -50,16 +50,25 @@ export interface Release {
 
 /** Every x.y.0 release that moved the project forward. Backports to older lines are skipped. */
 export function pickReleases(tags: Tag[], from: number, to: number): Release[] {
+  // Tags come in families: v1.2.0, go1.2, some-package@1.2.0. Numbers only compare within one,
+  // so follow the family with the most releases.
+  const families = new Map<string, { major: number; minor: number; time: number }[]>();
+  for (const { name, time } of tags) {
+    const m = name.match(/^(|.*[^\d.])(\d{1,4})\.(\d+)(?:\.0)?$/); // 2024.1 is a version, 20240131.1 is a date
+    if (!m || time < from || time > to) continue;
+    const family = m[1].replace(/v$/i, '');
+    if (!families.has(family)) families.set(family, []);
+    families.get(family)!.push({ major: Number(m[2]), minor: Number(m[3]), time });
+  }
+  const main = [...families.values()].sort((a, b) => b.length - a.length)[0] ?? [];
   const out: Release[] = [];
   let newest = -1;
-  for (const { name, time } of [...tags].sort((a, b) => a.time - b.time)) {
-    const m = name.match(/^(?:.*[^\d.])?(\d+)\.(\d+)(?:\.0)?$/);
-    if (!m || time < from || time > to) continue;
-    const version = Number(m[1]) * 1e6 + Number(m[2]);
+  for (const { major, minor, time } of main.sort((a, b) => a.time - b.time)) {
+    const version = major * 1e6 + minor;
     if (version <= newest) continue;
     newest = version;
-    const major = m[2] === '0' && m[1] !== '0';
-    out.push({ label: major ? `v${m[1]}` : `v${m[1]}.${m[2]}`, time, major });
+    const isMajor = minor === 0 && major > 0;
+    out.push({ label: isMajor ? `v${major}` : `v${major}.${minor}`, time, major: isMajor });
   }
   return out;
 }
