@@ -1,0 +1,17 @@
+# This project's own film. Everyone else needs only the last step, pointed at a released version.
+name: repo-life
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: repo-life
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./

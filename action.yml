@@ -1,0 +1,37 @@
+name: repo-life
+description: Your repo's life story as one animated SVG for your README, always up to date.
+branding:
+  icon: film
+  color: yellow
+inputs:
+  branch:
+    description: Branch that holds the SVG. It is created for you and only ever has one commit. An existing branch with other work on it is never touched.
+    default: repo-life
+  file:
+    description: Name of the SVG on that branch.
+    default: repo-life.svg
+  name:
+    description: Title shown on the card. Defaults to owner/name.
+    default: ''
+  seconds:
+    description: Length of the loop.
+    default: '16'
+  frames:
+    description: How many moments of the history to show.
+    default: '60'
+  cells:
+    description: Most tiles to draw. Fewer tiles make a smaller file.
+    default: '240'
+  token:
+    description: Token used to read the repository and push the branch.
+    default: ${{ github.token }}
+outputs:
+  file:
+    description: Path of the SVG on the runner.
+  url:
+    description: Address of the published SVG.
+  changed:
+    description: Whether this run published a new version ("true" or "false").
+runs:
+  using: node24
+  main: src/action.ts

@@ -1,0 +1,22 @@
+{
+  "name": "repo-life",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your repo's life story as one animated SVG.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ahmad3a4/repo-life.git" },
+  "type": "module",
+  "bin": { "repo-life": "dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
