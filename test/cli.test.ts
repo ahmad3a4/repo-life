@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
@@ -36,6 +36,17 @@ test('films a repo with a single commit', async () => {
   const { code, err } = await cli(repo, '-o', out);
   assert.equal(code, 0, err);
   checkSvg(await readFile(out, 'utf8'));
+});
+
+test('films the whole repo when started in a subfolder', async () => {
+  const repo = await makeRepo(dir, 'nested-start', [{ 'src/a.ts': 'a'.repeat(900) }, { 'lib/b.py': 'b'.repeat(900) }]);
+  await mkdir(join(repo, 'src'));
+  const [top, sub] = [join(dir, 'top.svg'), join(dir, 'sub.svg')];
+  const runs = await Promise.all([cli(repo, '-o', top), cli(join(repo, 'src'), '-o', sub)]);
+  for (const { code, err } of runs) assert.equal(code, 0, err);
+  const svg = await readFile(top, 'utf8');
+  assert.ok(svg.includes('2 files'));
+  assert.equal(await readFile(sub, 'utf8'), svg);
 });
 
 test('explains itself when there is nothing to film', async () => {

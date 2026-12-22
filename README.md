@@ -2,11 +2,21 @@
 
 **Your repo's life story as one animated SVG, right in your README.**
 
-![Twelve years of kubernetes/kubernetes in sixteen seconds](docs/kubernetes.svg)
+![Twelve years of kubernetes/kubernetes in sixteen seconds](https://github.com/ahmad3a4/repo-life/raw/main/docs/kubernetes.svg)
 
 Directories grow, files light up when they change and go dark when they're left alone, and releases tick past. It's a single image: no JavaScript, no server, nothing to host.
 
-## Add it to your repo
+## See yours now
+
+Run this inside any Git repo, then open `repo-life.svg` in a browser:
+
+```sh
+npx repo-life
+```
+
+You need Git and Node 22.18 or newer. Your code never leaves your machine.
+
+## Add it to your README
 
 1. Save this as `.github/workflows/repo-life.yml`:
 
@@ -44,11 +54,11 @@ The SVG lives on its own `repo-life` branch, which only ever holds one commit, s
 
 Vendored code, lockfiles, images and other binaries are left out.
 
-![Seventeen years of expressjs/express](docs/express.svg)
+![Seventeen years of expressjs/express](https://github.com/ahmad3a4/repo-life/raw/main/docs/express.svg)
 
 ## Options
 
-All of them are optional. Set them under `with:`.
+All of them are optional. In the workflow, set them under `with:`. On the command line, `name`, `seconds`, `frames` and `cells` work as flags, such as `npx repo-life --seconds 10`.
 
 | Input | Default | What it does |
 |---|---|---|
@@ -61,17 +71,6 @@ All of them are optional. Set them under `with:`.
 | `token` | the workflow's own token | Used to read the repo and push the branch |
 
 The action also sets three outputs: `file`, `url` and `changed`.
-
-## Run it on your machine
-
-You need Git and Node 22.18 or newer. There's nothing to install.
-
-```sh
-git clone https://github.com/ahmad3a4/repo-life
-node repo-life/src/cli.ts path/to/any/repo -o life.svg
-```
-
-Then open `life.svg` in a browser. Add `--help` to see the options.
 
 ## How it works
 

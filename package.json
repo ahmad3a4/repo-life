@@ -1,10 +1,13 @@
 {
   "name": "repo-life",
-  "version": "1.0.1",
-  "private": true,
-  "description": "Your repo's life story as one animated SVG.",
-  "license": "MIT",
+  "version": "1.1.0",
+  "description": "The life story of your repo as one animated SVG for your README.",
+  "keywords": ["git", "history", "visualization", "treemap", "svg", "animation", "readme", "github-actions", "cli"],
+  "homepage": "https://github.com/ahmad3a4/repo-life#readme",
+  "bugs": "https://github.com/ahmad3a4/repo-life/issues",
   "repository": { "type": "git", "url": "git+https://github.com/ahmad3a4/repo-life.git" },
+  "license": "MIT",
+  "author": "ahmad3a4",
   "type": "module",
   "bin": { "repo-life": "dist/cli.js" },
   "files": ["dist"],
@@ -13,7 +16,8 @@
     "start": "node src/cli.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

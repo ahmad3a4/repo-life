@@ -39,7 +39,8 @@ async function main(): Promise<void> {
   await writeFile(out, svg);
   const kb = (n: number) => `${Math.round(n / 1024)} KB`;
   console.log(`${out}\n${film.cells.length} tiles, ${film.timeline.frames.length} frames, ` +
-    `${kb(Buffer.byteLength(svg))} (${kb(gzipSync(svg).length)} gzipped), ${((performance.now() - started) / 1000).toFixed(1)}s`);
+    `${kb(Buffer.byteLength(svg))} (${kb(gzipSync(svg).length)} gzipped), ${((performance.now() - started) / 1000).toFixed(1)}s\n` +
+    'Open it in a browser to watch it.');
 }
 
 main().catch((e: Error) => {

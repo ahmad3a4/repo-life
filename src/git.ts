@@ -85,7 +85,7 @@ export async function readSnapshots(repo: string, oids: string[], keep: (path: s
   const unique = [...new Set(oids)];
   const parsed = await mapLimit(unique, 8, async (oid) => {
     const snap: Snapshot = new Map();
-    for (const entry of (await git(repo, ['ls-tree', '-r', '-z', oid])).split('\0')) {
+    for (const entry of (await git(repo, ['ls-tree', '-r', '-z', '--full-tree', oid])).split('\0')) {
       if (!entry.startsWith('100')) continue; // regular files only: no symlinks or submodules
       const tab = entry.indexOf('\t');
       const path = entry.slice(tab + 1);
