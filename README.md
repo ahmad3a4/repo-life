@@ -54,7 +54,11 @@ The SVG lives on its own `repo-life` branch, which only ever holds one commit, s
 
 Vendored code, lockfiles, images and other binaries are left out.
 
-![Seventeen years of expressjs/express](https://github.com/ahmad3a4/repo-life/raw/main/docs/express.svg)
+Here is React. Watch `src` turn into `packages`, and the new compiler move in near the end:
+
+![Thirteen years of facebook/react in sixteen seconds](https://github.com/ahmad3a4/repo-life/raw/main/docs/react.svg)
+
+**[See the gallery](https://github.com/ahmad3a4/repo-life/blob/main/docs/gallery.md)** for Rust, VS Code, Django, Go, Node.js and more.
 
 ## Options
 
@@ -83,6 +87,7 @@ It reads about 60 snapshots of the history and compares file hashes between them
 | sindresorhus/ky | 596 | 1.5 s | 259 KB | 41 KB |
 | expressjs/express | 6,186 | 1.6 s | 434 KB | 73 KB |
 | kubernetes/kubernetes | 144,471 | 5.5 s | 447 KB | 91 KB |
+| rust-lang/rust | 352,615 | 10.6 s | 430 KB | 69 KB |
 
 Measured on a 16-core Windows PC.
 
