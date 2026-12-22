@@ -91,7 +91,7 @@ Measured on a 16-core Windows PC.
 
 - GitHub pauses scheduled workflows in public repos after 60 days without activity. Press **Run workflow** to update by hand, or re-enable the schedule in the Actions tab.
 - People who have animations turned off see a still of the latest state.
-- Playback has been tested in Microsoft Edge so far. If it looks wrong in your browser, please [open an issue](https://github.com/ahmad3a4/repo-life/issues).
+- Playback has been tested in Edge, Firefox and Safari. If it looks wrong in your browser, please [open an issue](https://github.com/ahmad3a4/repo-life/issues).
 
 ## Contributing
 
