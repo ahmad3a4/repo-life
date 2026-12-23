@@ -1,6 +1,6 @@
 {
   "name": "repo-life",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "The life story of your repo as one animated SVG for your README.",
   "keywords": ["git", "history", "visualization", "treemap", "svg", "animation", "readme", "github-actions", "cli"],
   "homepage": "https://github.com/ahmad3a4/repo-life#readme",
